@@ -5,126 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rub19 — Dashboard</title>
 <link rel="icon" href="icon.png">
-
-<style>
-:root {
-  --bg: #0b0b10;
-  --card: #1e0f34;
-  --accent: #8a2be2; /* violet style stats GitHub radical */
-  --accent-hover: #d661ff;
-  --text: #e6eef8;
-  --muted: #94a3b8;
-  --radius: 16px;
-  --transition: 0.4s;
-  font-family: 'Inter', sans-serif;
-}
-
-* { box-sizing: border-box; transition: all var(--transition) ease; }
-
-body {
-  margin:0;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.wrap { max-width: 1000px; margin: 0 auto; padding: 20px; }
-
-header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; }
-
-.logo {
-  width: 150px;
-  height: 150px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 0 20px var(--accent);
-  animation: pulse 2s infinite alternate;
-}
-
-.logo img { width: 100%; height: 100%; object-fit: cover; }
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 15px var(--accent); }
-  100% { box-shadow: 0 0 35px var(--accent-hover); }
-}
-
-.title h1 { margin:0; font-size: 32px; }
-.title p { margin:5px 0 0 0; color: var(--muted); }
-
-.actions { display:flex; gap:15px; flex-wrap: wrap; margin-bottom: 30px; }
-
-.btn {
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: linear-gradient(90deg, rgba(138,43,226,0.2), rgba(214,97,255,0.2));
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 600;
-  display: inline-flex;
-  align-items:center;
-  gap:6px;
-  cursor:pointer;
-  box-shadow: 0 0 5px rgba(0,0,0,0.2);
-}
-
-.btn:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 0 15px var(--accent);
-  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
-}
-
-.grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
-
-.card {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 18px;
-  border: 1px solid rgba(255,255,255,0.05);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.card:hover {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow: 0 10px 30px rgba(138,43,226,0.4);
-}
-
-.card h3 { margin-top:0; }
-
-.widget-block {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  display: flex;
-  justify-content:center;
-  align-items:center;
-  font-size: 28px;
-  margin-right: 10px;
-  transition: transform var(--transition), box-shadow var(--transition);
-  background: rgba(138,43,226,0.2);
-  color: var(--accent);
-}
-
-.card:hover .widget-block {
-  transform: scale(1.2);
-  box-shadow: 0 0 20px var(--accent);
-}
-
-aside { display:flex; flex-direction: column; gap:20px; }
-
-footer {
-  margin-top: 40px;
-  text-align:center;
-  color: var(--muted);
-}
-
-@keyframes glow { 0%,100% { text-shadow: 0 0 5px var(--accent); } 50% { text-shadow: 0 0 20px var(--accent-hover); } }
-
-header h1 { animation: glow 2.5s infinite; }
-
-@media (max-width: 880px){ .grid{grid-template-columns:1fr;} header{flex-direction: column; align-items:center;} }
-
-iframe { border-radius: var(--radius); width:100%; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -156,26 +37,27 @@ iframe { border-radius: var(--radius); width:100%; }
     <section class="card" id="widgets">
       <h3>Widgets</h3>
 
-      <div class="card" style="display:flex;align-items:center;">
+      <!-- GitHub Stats -->
+      <div class="card" style="display:flex;align-items:center;flex-direction:column;">
         <div class="widget-block">🐙</div> GitHub Stats
         <img src="https://github-readme-stats.vercel.app/api?username=Rub19&show_icons=true&include_all_commits=true&count_private=true&theme=radical" alt="GitHub Stats" style="margin-top:10px;">
       </div>
 
+      <!-- Valorant Widget -->
       <div class="card" style="display:flex;align-items:center; flex-direction: column;">
         <div class="widget-block">🎯</div> Valorant Tracker
         <iframe src="https://tracker.gg/valorant/profile/riot/%E3%82%A2%E3%83%AB%E3%83%91%E3%82%A4%E3%83%B3%20PEEK%23VROOM/embed" height="300"></iframe>
       </div>
 
-      <div class="card" style="display:flex;align-items:center;">
-        <div class="widget-block">🎥</div> Twitch Live / Dernier Stream
+      <!-- Twitch Last VOD -->
+      <div class="card" style="display:flex;align-items:center; flex-direction: column;">
+        <div class="widget-block">🎥</div> Dernière VOD Twitch
+        <div id="twitch-vod-widget" style="width:100%;height:300px;"></div>
       </div>
 
+      <!-- Heure France -->
       <div class="card" style="display:flex;align-items:center;">
         <div class="widget-block">⏰</div> Heure France : <span id="time">--:--</span>
-      </div>
-
-      <div class="card" style="display:flex;align-items:center;">
-        <div class="widget-block">🌤</div> Météo France : <span id="weather">--°C, --</span>
       </div>
 
     </section>
@@ -209,6 +91,33 @@ updateTime();
 
 // Année dans le footer
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Twitch Last VOD dynamique
+const clientId = "85il5dg5ouyj0hv80syakl2c9xic6e";
+const accessToken = "7eipa7og1qt8rn46wkhj169idfy0j1";
+const userLogin = "rub19off";
+
+async function getLastVOD() {
+  const res = await fetch(`https://api.twitch.tv/helix/videos?user_id=${userLogin}&first=1&type=archive`, {
+    headers: {
+      'Client-ID': clientId,
+      'Authorization': `Bearer ${accessToken}`
+    }
+  });
+  const data = await res.json();
+  if(data.data && data.data.length > 0){
+    const videoId = data.data[0].id;
+    document.getElementById('twitch-vod-widget').innerHTML = `
+      <iframe
+        src="https://player.twitch.tv/?video=${videoId}&parent=rub19.github.io"
+        height="300"
+        width="100%"
+        allowfullscreen>
+      </iframe>`;
+  }
+}
+
+getLastVOD();
 </script>
 
 </body>
