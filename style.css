@@ -89,10 +89,10 @@ header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; fle
   justify-content:center;
   align-items:center;
   font-size: 28px;
-  margin-right: 10px;
-  transition: transform var(--transition), box-shadow var(--transition);
+  margin-bottom: 10px;
   background: rgba(138,43,226,0.2);
   color: var(--accent);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .card:hover .widget-block {
@@ -113,5 +113,3 @@ footer {
 header h1 { animation: glow 2.5s infinite; }
 
 @media (max-width: 880px){ .grid{grid-template-columns:1fr;} header{flex-direction: column; align-items:center;} }
-
-iframe { border-radius: var(--radius); width:100%; border:none; }
