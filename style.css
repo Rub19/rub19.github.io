@@ -114,4 +114,4 @@ header h1 { animation: glow 2.5s infinite; }
 
 @media (max-width: 880px){ .grid{grid-template-columns:1fr;} header{flex-direction: column; align-items:center;} }
 
-iframe { border-radius: var(--radius); width:100%; }
+iframe { border-radius: var(--radius); width:100%; border:none; }
