@@ -24,7 +24,6 @@
 <div class="actions">
   <a href="https://www.twitch.tv/rub19off" target="_blank" class="btn">▶ Live Twitch</a>
   <a href="https://github.com/Rub19" target="_blank" class="btn">GitHub</a>
-  <a href="#widgets" class="btn">Widgets</a>
 </div>
 
 <div class="grid">
@@ -43,16 +42,18 @@
         <img src="https://github-readme-stats.vercel.app/api?username=Rub19&show_icons=true&include_all_commits=true&count_private=true&theme=radical" alt="GitHub Stats" style="margin-top:10px;">
       </div>
 
-      <!-- Valorant Widget -->
+      <!-- Valorant Tracker bouton -->
       <div class="card" style="display:flex;align-items:center; flex-direction: column;">
         <div class="widget-block">🎯</div> Valorant Tracker
-        <iframe src="https://tracker.gg/valorant/embed/profile/riot/%E3%82%A2%E3%83%AB%E3%83%91%E3%82%A4%E3%83%B3%20PEEK%23VROOM/overview?platform=pc&playlist=competitive" height="300"></iframe>
+        <p>Cliquez ci-dessous pour voir le profil complet :</p>
+        <a href="https://tracker.gg/valorant/profile/riot/%E3%82%A2%E3%83%AB%E3%83%91%E3%82%A4%E3%83%B3%20PEEK%23VROOM/overview?platform=pc&playlist=competitive" target="_blank" class="btn">Ouvrir Tracker</a>
       </div>
 
-      <!-- Twitch Last VOD -->
+      <!-- Twitch VOD bouton -->
       <div class="card" style="display:flex;align-items:center; flex-direction: column;">
         <div class="widget-block">🎥</div> Dernière VOD Twitch
-        <div id="twitch-vod-widget" style="width:100%;height:300px;"></div>
+        <p>Cliquez ci-dessous pour voir la dernière VOD :</p>
+        <a href="https://www.twitch.tv/rub19off/videos?filter=archives&sort=time" target="_blank" class="btn">Ouvrir Dernière VOD</a>
       </div>
 
       <!-- Heure France -->
@@ -91,39 +92,6 @@ updateTime();
 
 // Année dans le footer
 document.getElementById('year').textContent = new Date().getFullYear();
-
-// Twitch Last VOD dynamique
-const clientId = "85il5dg5ouyj0hv80syakl2c9xic6e";
-const accessToken = "7eipa7og1qt8rn46wkhj169idfy0j1";
-const userLogin = "rub19off";
-
-async function getLastVOD() {
-  // Récupérer user ID Twitch
-  const resUser = await fetch(`https://api.twitch.tv/helix/users?login=${userLogin}`, {
-    headers: { 'Client-ID': clientId, 'Authorization': `Bearer ${accessToken}` }
-  });
-  const userData = await resUser.json();
-  if(!userData.data || userData.data.length === 0) return;
-  const userId = userData.data[0].id;
-
-  // Récupérer dernière VOD
-  const resVideo = await fetch(`https://api.twitch.tv/helix/videos?user_id=${userId}&first=1&type=archive`, {
-    headers: { 'Client-ID': clientId, 'Authorization': `Bearer ${accessToken}` }
-  });
-  const videoData = await resVideo.json();
-  if(videoData.data && videoData.data.length > 0){
-    const videoId = videoData.data[0].id;
-    document.getElementById('twitch-vod-widget').innerHTML = `
-      <iframe
-        src="https://player.twitch.tv/?video=${videoId}&parent=rub19.github.io"
-        height="300"
-        width="100%"
-        allowfullscreen>
-      </iframe>`;
-  }
-}
-
-getLastVOD();
 </script>
 
 </body>
