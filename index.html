@@ -46,7 +46,7 @@
       <!-- Valorant Widget -->
       <div class="card" style="display:flex;align-items:center; flex-direction: column;">
         <div class="widget-block">🎯</div> Valorant Tracker
-        <iframe src="https://tracker.gg/valorant/profile/riot/%E3%82%A2%E3%83%AB%E3%83%91%E3%82%A4%E3%83%B3%20PEEK%23VROOM/embed" height="300"></iframe>
+        <iframe src="https://tracker.gg/valorant/embed/profile/riot/%E3%82%A2%E3%83%AB%E3%83%91%E3%82%A4%E3%83%B3%20PEEK%23VROOM/overview?platform=pc&playlist=competitive" height="300"></iframe>
       </div>
 
       <!-- Twitch Last VOD -->
@@ -98,15 +98,21 @@ const accessToken = "7eipa7og1qt8rn46wkhj169idfy0j1";
 const userLogin = "rub19off";
 
 async function getLastVOD() {
-  const res = await fetch(`https://api.twitch.tv/helix/videos?user_id=${userLogin}&first=1&type=archive`, {
-    headers: {
-      'Client-ID': clientId,
-      'Authorization': `Bearer ${accessToken}`
-    }
+  // Récupérer user ID Twitch
+  const resUser = await fetch(`https://api.twitch.tv/helix/users?login=${userLogin}`, {
+    headers: { 'Client-ID': clientId, 'Authorization': `Bearer ${accessToken}` }
   });
-  const data = await res.json();
-  if(data.data && data.data.length > 0){
-    const videoId = data.data[0].id;
+  const userData = await resUser.json();
+  if(!userData.data || userData.data.length === 0) return;
+  const userId = userData.data[0].id;
+
+  // Récupérer dernière VOD
+  const resVideo = await fetch(`https://api.twitch.tv/helix/videos?user_id=${userId}&first=1&type=archive`, {
+    headers: { 'Client-ID': clientId, 'Authorization': `Bearer ${accessToken}` }
+  });
+  const videoData = await resVideo.json();
+  if(videoData.data && videoData.data.length > 0){
+    const videoId = videoData.data[0].id;
     document.getElementById('twitch-vod-widget').innerHTML = `
       <iframe
         src="https://player.twitch.tv/?video=${videoId}&parent=rub19.github.io"
