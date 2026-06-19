@@ -55,9 +55,13 @@ body {
 /* ────────────────────────────────
    SCROLL REVEAL
 ──────────────────────────────── */
-.reveal { opacity: 0; transform: translateY(36px); transition: opacity .65s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1); }
-.reveal.in { opacity: 1; transform: none; }
-.d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+/* SCROLL ANIMATIONS */
+.reveal         { opacity:0; transform:translateY(44px);            transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal-left    { opacity:0; transform:translateX(-48px);           transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal-right   { opacity:0; transform:translateX(48px);            transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal-scale   { opacity:0; transform:scale(.92) translateY(24px); transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.in, .reveal-left.in, .reveal-right.in, .reveal-scale.in { opacity:1; transform:none; }
+.d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s} .d4{transition-delay:.28s} .d5{transition-delay:.35s}
 
 /* ────────────────────────────────
    PARALLAX LAYER
@@ -558,27 +562,27 @@ footer {
   </div>
 </div>
 
-<div class="divider"></div>
+<div class="divider reveal"></div>
 
 <!-- ABOUT -->
 <section class="section-wrap" id="about">
-  <div class="reveal">
+  <div class="reveal-left">
     <div class="eyebrow">Présentation</div>
     <h2 class="section-title">À propos</h2>
     <p class="section-sub" style="margin-bottom:36px;">Développeur passionné, créateur de contenu. Je construis des outils, je stream, j'explore.</p>
   </div>
   <div class="about-grid">
-    <div class="about-card tilt reveal d1">
+    <div class="about-card tilt reveal-scale d1">
       <div class="about-icon">💻</div>
       <div class="about-title">Développeur</div>
       <div class="about-text">Bots Discord, dashboards, mods Minecraft et outils open-source en JS &amp; Python.</div>
     </div>
-    <div class="about-card tilt reveal d2">
+    <div class="about-card tilt reveal-scale d2">
       <div class="about-icon">🎮</div>
       <div class="about-title">Gamer</div>
       <div class="about-text">Valorant (Rub19 #boss), jeux indie, gaming varié. Je stream régulièrement sur Twitch.</div>
     </div>
-    <div class="about-card tilt reveal d3">
+    <div class="about-card tilt reveal-scale d3">
       <div class="about-icon">🛠️</div>
       <div class="about-title">Créateur</div>
       <div class="about-text">Projets perso, outils utiles, dashboards personnalisés. Toujours un truc en cours.</div>
@@ -586,11 +590,11 @@ footer {
   </div>
 </section>
 
-<div class="divider"></div>
+<div class="divider reveal"></div>
 
 <!-- DASHBOARD WIDGETS -->
 <section class="section-wrap" id="widgets">
-  <div class="reveal">
+  <div class="reveal-left">
     <div class="eyebrow">Dashboard</div>
     <h2 class="section-title">Mes widgets</h2>
   </div>
@@ -599,7 +603,7 @@ footer {
     <div class="widgets-main">
 
       <!-- GitHub Stats -->
-      <div class="card tilt reveal">
+      <div class="card tilt reveal d1">
         <div class="card-header">
           <div class="card-icon2 ci-github">🐙</div>
           <div>
@@ -613,7 +617,7 @@ footer {
       </div>
 
       <!-- Clock -->
-      <div class="card tilt reveal">
+      <div class="card tilt reveal d2">
         <div class="card-header">
           <div class="card-icon2 ci-clock">⏰</div>
           <div>
@@ -626,7 +630,7 @@ footer {
       </div>
 
       <!-- Valorant -->
-      <div class="card tilt reveal">
+      <div class="card tilt reveal d3">
         <div class="card-header">
           <div class="card-icon2 ci-valo">🎯</div>
           <div>
@@ -646,7 +650,7 @@ footer {
     <div class="widgets-side">
 
       <!-- Twitch VOD -->
-      <div class="card tilt reveal">
+      <div class="card tilt reveal-right d1">
         <div class="card-header">
           <div class="card-icon2 ci-twitch">🎥</div>
           <div>
@@ -661,29 +665,29 @@ footer {
       </div>
 
       <!-- Quick Links -->
-      <div class="card reveal" id="links">
+      <div class="card reveal-right d2" id="links">
         <div class="card-header" style="margin-bottom:12px;">
           <div class="card-icon2" style="background:rgba(255,255,255,.05);">🔗</div>
           <div class="card-title2">Liens rapides</div>
         </div>
         <div class="links-list">
-          <a href="https://github.com/Rub19" target="_blank" rel="noopener" class="link-row">
+          <a href="https://github.com/Rub19" target="_blank" rel="noopener" class="link-row reveal d1">
             <div class="link-row-left"><div class="link-row-ico" style="background:rgba(255,255,255,.05);">🐙</div>Profil GitHub</div>
             <span class="arrow">→</span>
           </a>
-          <a href="https://github.com/Rub19?tab=repositories" target="_blank" rel="noopener" class="link-row">
+          <a href="https://github.com/Rub19?tab=repositories" target="_blank" rel="noopener" class="link-row reveal d2">
             <div class="link-row-left"><div class="link-row-ico" style="background:rgba(255,255,255,.05);">📁</div>Mes repos</div>
             <span class="arrow">→</span>
           </a>
-          <a href="https://www.twitch.tv/rub19off" target="_blank" rel="noopener" class="link-row">
+          <a href="https://www.twitch.tv/rub19off" target="_blank" rel="noopener" class="link-row reveal d3">
             <div class="link-row-left"><div class="link-row-ico" style="background:rgba(145,71,255,.08);">🟣</div>Chaîne Twitch</div>
             <span class="arrow">→</span>
           </a>
-          <a href="https://www.twitch.tv/rub19off/videos?filter=archives&sort=time" target="_blank" rel="noopener" class="link-row">
+          <a href="https://www.twitch.tv/rub19off/videos?filter=archives&sort=time" target="_blank" rel="noopener" class="link-row reveal d4">
             <div class="link-row-left"><div class="link-row-ico" style="background:rgba(145,71,255,.08);">🎬</div>Dernière VOD</div>
             <span class="arrow">→</span>
           </a>
-          <a href="https://tracker.gg/valorant/profile/riot/Rub19%23boss/overview?platform=pc&playlist=competitive" target="_blank" rel="noopener" class="link-row">
+          <a href="https://tracker.gg/valorant/profile/riot/Rub19%23boss/overview?platform=pc&playlist=competitive" target="_blank" rel="noopener" class="link-row reveal d5">
             <div class="link-row-left"><div class="link-row-ico" style="background:rgba(255,70,85,.08);">🎯</div>Valorant Tracker</div>
             <span class="arrow">→</span>
           </a>
@@ -695,7 +699,7 @@ footer {
 </section>
 
 <!-- FOOTER -->
-<footer>
+<footer class="reveal">
   <div class="footer-text">© <span id="yr"></span> <span class="footer-accent">rub19</span></div>
   <div class="footer-text">Fait avec ♥ en France</div>
 </footer>
@@ -712,10 +716,29 @@ function tick() {
 setInterval(tick,1000); tick();
 
 /* ── Scroll reveal ── */
-const ro = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
-},{threshold:.1,rootMargin:'0px 0px -36px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+// Trigger hero elements immediately (already in viewport on load)
+revealEls.forEach(el => {
+  const rect = el.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.95) {
+    // Small delay so the entrance is still visible
+    setTimeout(() => el.classList.add('in'), 120);
+  }
+});
+
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      ro.unobserve(e.target); // fire once only
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+
+revealEls.forEach(el => {
+  if (!el.classList.contains('in')) ro.observe(el);
+});
 
 /* ── Nav scroll ── */
 const nav = document.getElementById('nav');
