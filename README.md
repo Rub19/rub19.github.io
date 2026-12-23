@@ -25,6 +25,12 @@
 
 <br/>
 
+<div align="center">
+  <a href="https://rub19.github.io"><img src="docs/readme/site.jpg" alt="Aperçu du portfolio" width="860" /></a>
+</div>
+
+<br/>
+
 ## Structure du dépôt
 
 | Fichier | Rôle |
